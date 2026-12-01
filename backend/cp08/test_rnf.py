@@ -1,6 +1,6 @@
 """
 Pruebas automatizadas de Requisitos No Funcionales (RNF-03, 04, 05, 06, 08).
-Ejecutar:  pytest cp08\test_rnf.py -v
+Ejecutar:  python -m pytest cp08\test_rnf.py -v
 """
 import inspect
 import os
@@ -16,6 +16,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+
 if os.environ.get("DJANGO_SETTINGS_MODULE"):
     import django
     django.setup()
@@ -24,32 +25,44 @@ from curvas_idf import utils
 from curvas_idf.utils import calcular_M, calcular_idf, detectar_region
 
 # ============================================================
-# ADAPTADOR  -->  AJUSTAR SOLO ESTA SECCIÓN A TU CÓDIGO REAL
+# ADAPTADOR  -->  ÚNICO PUNTO A AJUSTAR
 # ============================================================
-COL_FECHA = "Fecha"          # nombre de la columna de fecha en tu DataFrame
-COL_VALOR = "Valor"          # nombre de la columna de precipitación (mm)
+COL_FECHA = "Fecha"
+COL_VALOR = "Valor"
 ESTACION_R4 = "32075050"     # Mesetas, R4
-ESTACION_R4_B = "37055010"   # R4
-M_MESETAS = 103.548
-CSV_MESETAS = None           # p.ej. Path(__file__).parent / "datos" / "32075050.csv" (None = se omite)
+ESTACION_R4_B = "37055010"   # Arauca, R4
+M_MESETAS = 103.548          # (se revisa en el paso del valor dorado)
+CSV_MESETAS = None
 UMBRAL_SEGUNDOS = 10
 
+# Parámetros que usa el SOFTWARE. Ajusta el import y la estructura a tu código real.
+from curvas_idf.utils import REGIONES_INVIAS   # <-- si está en otro módulo, cámbialo
 
-R4_PARAMS = dict(a=5.53, b=0.17, c=0.63, d=0.42)  # Tabla 2.12 INVIAS, igual que en cp07
+
+def params_de(region):
+    p = REGIONES_INVIAS[region]                 # <-- la clave puede ser "R4", 4, etc.
+    return dict(a=p["a"], b=p["b"], c=p["c"], d=p["d"])  # <-- ajusta si p no es dict
+
+
+# Valores tipeados A MANO del manual INVIAS (Tabla 2.12, zona 4, ejemplo Mesetas).
+# NUNCA copiarlos desde el software: son la referencia independiente.
+R4_MANUAL = dict(a=5.53, b=0.17, c=0.63, d=0.42)
+PERIODOS_T = np.array([2, 5, 10, 20, 50, 100], dtype=float)
 
 
 def ejecutar_flujo(df, codigo=ESTACION_R4):
-    """Replica el flujo principal: región -> M -> tabla IDF.
-    Devuelve (M, n_validos, region, tabla_idf)."""
+    """Región -> M -> tabla IDF, con los parámetros que el software asigna a esa región."""
     region = detectar_region(codigo)
     M, n_validos, outliers, adv = calcular_M(df)
-    tabla = calcular_idf(M, R4_PARAMS)
+    tabla = calcular_idf(M, params_de(region))
     return M, n_validos, region, tabla
+
 
 def separar(tabla):
     """Separa la columna de duración (min) de las intensidades (mm/h)."""
     t = np.asarray(tabla, dtype=float)
     return t[:, 0], t[:, 1:]
+
 
 def a_array(tabla):
     """Convierte la tabla IDF a ndarray (filas = duraciones, columnas = T)."""
@@ -165,6 +178,7 @@ def test_rnf05_dataframe_vacio_error_controlado():
 
 # ------------------------------------------------------------
 # RNF-06 — Control de acceso (sin autenticación)
+# (se reescribe en el siguiente paso con APIClient de Django REST)
 # ------------------------------------------------------------
 def test_rnf06_sin_logica_de_autenticacion():
     fuente = inspect.getsource(utils).lower()
@@ -185,39 +199,36 @@ def test_rnf06_endpoint_accesible_sin_credenciales():
 
 # ------------------------------------------------------------
 # RNF-08 — Cumplimiento normativo (Ec. 2.103 / Tabla 2.12)
-# Propiedades que cualquier implementación fiel de una ley potencial debe cumplir,
-# sin depender de los valores de los parámetros.
 # ------------------------------------------------------------
-@pytest.fixture(scope="module")
-def tabla_r4(serie_normal):
-    return a_array(ejecutar_flujo(serie_normal)[3])
+def test_rnf08_parametros_R4_del_software_igual_al_manual():
+    """Los a,b,c,d que el software asigna a una estación R4 son los de la Tabla 2.12."""
+    for cod in (ESTACION_R4, ESTACION_R4_B):
+        p = params_de(detectar_region(cod))
+        for k, esperado in R4_MANUAL.items():
+            assert p[k] == pytest.approx(esperado, abs=1e-12), f"{cod}: {k}={p[k]}, manual={esperado}"
 
 
-def test_rnf08_intensidad_decrece_con_duracion(tabla_r4):
-    dur, I = separar(tabla_r4)
+@pytest.mark.parametrize("M", [50.0, 75.0, 103.548])
+def test_rnf08_tabla_igual_a_ecuacion_2_103(M):
+    """i = a·T^b·M^d / (t/60)^c, calculada AQUÍ con los parámetros del manual."""
+    region = detectar_region(ESTACION_R4)
+    dur, I = separar(a_array(calcular_idf(M, params_de(region))))
+    a, b, c, d = (R4_MANUAL[k] for k in "abcd")
+    esperado = np.array([[a * T**b * M**d / (t / 60) ** c for T in PERIODOS_T] for t in dur])
+    assert I.shape == esperado.shape
+    np.testing.assert_allclose(I, esperado, rtol=1e-3)   # 1e-3 cubre el redondeo a 2 decimales
+
+
+def test_rnf08_intensidad_decrece_con_duracion(serie_normal):
+    dur, I = separar(a_array(ejecutar_flujo(serie_normal)[3]))
     assert np.all(np.diff(dur) > 0)
     assert np.all(np.diff(I, axis=0) < 0)
 
-def test_rnf08_intensidad_crece_con_periodo_retorno(tabla_r4):
-    _, I = separar(tabla_r4)
+
+def test_rnf08_intensidad_crece_con_periodo_retorno(serie_normal):
+    _, I = separar(a_array(ejecutar_flujo(serie_normal)[3]))
     assert np.all(np.diff(I, axis=1) > 0)
 
-
-def test_rnf08_ley_potencial_en_T(tabla_r4):
-    """Con I = a·T^b·..., log(I) es lineal en log(T): pendiente b igual para toda duración."""
-    T = np.array([2, 5, 10, 20, 50, 100], dtype=float)
-    _, I = separar(tabla_r4)
-    assert I.shape[1] == len(T)
-    pendientes = [np.polyfit(np.log(T), np.log(fila), 1)[0] for fila in I]
-    np.testing.assert_allclose(pendientes, pendientes[0], rtol=1e-3)
-
-
-def test_rnf08_ley_potencial_en_M():
-    """I ∝ M^d: duplicar M escala toda la tabla por 2^d (constante en toda la tabla)."""
-    _, I1 = separar(a_array(calcular_idf(50.0, R4_PARAMS)))
-    _, I2 = separar(a_array(calcular_idf(100.0, R4_PARAMS)))
-    razon = I2 / I1
-    np.testing.assert_allclose(razon, razon[0, 0], rtol=1e-3)
 
 @pytest.mark.skipif(CSV_MESETAS is None, reason="Define CSV_MESETAS para el valor dorado")
 def test_rnf08_valor_dorado_mesetas():
@@ -227,12 +238,6 @@ def test_rnf08_valor_dorado_mesetas():
     assert M == pytest.approx(M_MESETAS, abs=1e-3)
 
 
-def test_rnf08_region_estaciones_referencia():
-    assert detectar_region(ESTACION_R4) == detectar_region(ESTACION_R4_B)  # ambas R4
-
-
-def test_rnf08_no_hay_valores_inventados_para_R5_ni_codigo_desconocido():
+def test_rnf08_no_hay_valores_inventados_para_codigo_desconocido():
     with pytest.raises(ValueError):
         detectar_region("99999999")               # fuera de catálogo
-    # Para R5: reemplaza por un código real de tu catálogo en R5
-    # with pytest.raises(ValueError): detectar_region("<codigo_R5>")

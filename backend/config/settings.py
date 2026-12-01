@@ -67,6 +67,8 @@ REST_FRAMEWORK = {
     'UNAUTHENTICATED_USER': None,
 }
 
+FILE_UPLOAD_MAX_MEMORY_SIZE = 50 * 1024 * 1024   # 50 MB: las subidas se procesan en memoria
+
 # Ruta base a los datos estáticos del proyecto
 DATA_DIR = BASE_DIR.parent / 'data'
 
