@@ -11,3 +11,6 @@ CLAUDE.MD
 .claude/
 .vscode/
 /data/resultados/producto_c/
+
+node_modules/
+.pytest_cache/
