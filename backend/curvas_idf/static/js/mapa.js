@@ -105,6 +105,10 @@ function loadStations() {
 
         marker.on('click', () => openPanel(station.carpeta, marker));
         marker.addTo(MAP);
+        const markerEl = marker.getElement();
+        if (markerEl) {
+          markerEl.setAttribute('aria-label', `Estación ${cleanName(station.nombre_ideam)}, ${station.municipio}`);
+        }
         MARKERS[station.carpeta] = { marker, data: station };
       });
     })

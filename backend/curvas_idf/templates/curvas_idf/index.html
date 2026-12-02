@@ -180,7 +180,7 @@
                 </svg>
                 <div class="drop-title">Arrastra uno o varios CSV aquí</div>
                 <div class="drop-sub">o <span class="drop-link">haz clic para seleccionar</span></div>
-                <input type="file" id="file-input" accept=".csv" multiple class="hidden-input" />
+                <input type="file" id="file-input" accept=".csv" multiple class="hidden-input" aria-label="Seleccionar archivos CSV de precipitación" />
               </div>
  
               <div id="file-queue" class="file-queue hidden">
@@ -272,7 +272,7 @@
               <div class="placeholder-sub">Sube un CSV IDEAM y presiona "Calcular" para generar las curvas IDF.</div>
             </div>
  
-            <div id="calc-result" class="hidden">
+            <div id="calc-result" class="hidden" aria-live="polite">
               <div class="card">
                 <div id="calc-station-header"></div>
                 <div id="calc-chart" class="chart-box" style="height:300px"></div>
@@ -307,7 +307,7 @@
               </div>
             </div>
  
-            <div id="calc-error" class="error-card hidden"></div>
+            <div id="calc-error" class="error-card hidden" role="alert"></div>
           </div><!-- /calc-right -->
         </div><!-- /calc-layout -->
       </div>
