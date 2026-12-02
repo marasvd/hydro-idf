@@ -1,0 +1,37 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.13.3, pytest-9.1.1, pluggy-1.7.0 -- C:\Users\maria\OneDrive\Escritorio\CURVAS-IDF-ACTUALIZADA\hydro-idf\backend\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\maria\OneDrive\Escritorio\CURVAS-IDF-ACTUALIZADA\hydro-idf\backend
+collecting ... collected 19 items
+
+cp08/test_rnf_pendientes.py::test_rnf03_tiempos_registrados[30] 
+[RNF-03] 30 a�os | n�cleo: mediana 0.032 s, m�x 0.127 s | endpoint: mediana 0.084 s, m�x 0.177 s | criterio < 10 s
+PASSED
+cp08/test_rnf_pendientes.py::test_rnf03_tiempos_registrados[100] 
+[RNF-03] 100 a�os | n�cleo: mediana 0.079 s, m�x 0.082 s | endpoint: mediana 0.229 s, m�x 0.238 s | criterio < 10 s
+PASSED
+cp08/test_rnf_pendientes.py::test_rnf05_endpoint_mismo_csv_mismo_json PASSED
+cp08/test_rnf_pendientes.py::test_rnf05_rechaza_mezcla_de_estaciones XFAIL
+cp08/test_rnf_pendientes.py::test_rnf05_informa_filas_descartadas XFAIL
+cp08/test_rnf_pendientes.py::test_rnf05_rosner_ejemplo_clasico_de_rosner_1983 XFAIL
+cp08/test_rnf_pendientes.py::test_rnf04_front_no_interpola_datos_del_csv_en_innerhtml XFAIL
+cp08/test_rnf_pendientes.py::test_rnf08_valor_dorado_mesetas_con_dataset_del_repo PASSED
+cp08/test_rnf_pendientes.py::test_rnf08_parametros_del_front_iguales_a_backend PASSED
+cp08/test_rnf_pendientes.py::test_rnf08_todo_departamento_del_catalogo_tiene_region PASSED
+cp08/test_rnf_pendientes.py::test_rnf08_sin_fallback_silencioso_a_R1 XFAIL
+cp08/test_rnf_pendientes.py::test_rnf08_estaciones_de_referencia[0021205791-R1-El Dorado (Bogot\xe1)] PASSED
+cp08/test_rnf_pendientes.py::test_rnf08_estaciones_de_referencia[0022060090-R1-Olaya Herrera (Tolima)] PASSED
+cp08/test_rnf_pendientes.py::test_rnf08_estaciones_de_referencia[0026130010-R1-Pereira (Risaralda)] PASSED
+cp08/test_rnf_pendientes.py::test_rnf08_estaciones_de_referencia[0029045190-R2-Aeropuerto E. Cortissoz (Atl\xe1ntico)] PASSED
+cp08/test_rnf_pendientes.py::test_rnf08_estaciones_de_referencia[0011030050-R3-Quibd\xf3 (Choc\xf3)] PASSED
+cp08/test_rnf_pendientes.py::test_rnf08_costa_pacifica_en_departamentos_andinos[0053115010-R3-Aeropuerto Buenaventura (Valle)] PASSED
+cp08/test_rnf_pendientes.py::test_rnf08_costa_pacifica_en_departamentos_andinos[0051039010-R3-Tumaco (Nari\xf1o)] PASSED
+cp08/test_rnf_pendientes.py::test_rnf08_costa_pacifica_en_departamentos_andinos[0026050110-R1-Cali, PLTA R\xedo Cauca (interior, sigue R1)] PASSED
+
+=========================== short test summary info ===========================
+XFAIL cp08/test_rnf_pendientes.py::test_rnf05_rechaza_mezcla_de_estaciones - BRECHA: procesar_csvs_ideam toma c�digo/nombre del primer archivo y concatena sin validar que todos sean la misma estaci�n.
+XFAIL cp08/test_rnf_pendientes.py::test_rnf05_informa_filas_descartadas - BRECHA: las filas con fecha/valor inv�lido se eliminan con dropna sin avisar al usuario cu�ntas fueron.
+XFAIL cp08/test_rnf_pendientes.py::test_rnf05_rosner_ejemplo_clasico_de_rosner_1983 - BRECHA: _rosner_esd se detiene en el primer paso no significativo; la prueba Generalized ESD declara el mayor i con R_i > lambda_i.
+XFAIL cp08/test_rnf_pendientes.py::test_rnf04_front_no_interpola_datos_del_csv_en_innerhtml - BRECHA: upload.js inserta data.estacion.nombre/codigo (texto del CSV subido) dentro de un template asignado a innerHTML => XSS.
+XFAIL cp08/test_rnf_pendientes.py::test_rnf08_sin_fallback_silencioso_a_R1 - BRECHA latente: detectar_region devuelve 'R1' (con logger.warning) si el departamento no est� en el mapa; contradice 'no inventar valores'.
+======================== 14 passed, 5 xfailed in 7.69s ========================

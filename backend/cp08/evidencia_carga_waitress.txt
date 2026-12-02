@@ -1,0 +1,17 @@
+﻿[RNF-03 carga] servidor http://127.0.0.1:8000 | serie 30 años | criterio: 0 errores y p95 < 10 s
+[RNF-03 carga] inicio 2026-12-01 19:00:00
+GET  |   1 usuarios |   20 peticiones |   62.9 req/s | mediana  0.012 s | p95  0.032 s | máx  0.032 s | errores   0 | CUMPLE
+GET  |   5 usuarios |  100 peticiones |   86.3 req/s | mediana  0.055 s | p95  0.078 s | máx  0.097 s | errores   0 | CUMPLE
+GET  |  10 usuarios |  200 peticiones |   96.3 req/s | mediana  0.101 s | p95  0.124 s | máx  0.147 s | errores   0 | CUMPLE
+GET  |  25 usuarios |  500 peticiones |  101.7 req/s | mediana  0.243 s | p95  0.283 s | máx  0.309 s | errores   0 | CUMPLE
+GET  |  50 usuarios | 1000 peticiones |   87.2 req/s | mediana  0.580 s | p95  0.643 s | máx  0.674 s | errores   0 | CUMPLE
+GET  | 100 usuarios | 2000 peticiones |  109.5 req/s | mediana  0.945 s | p95  1.099 s | máx  1.144 s | errores   0 | CUMPLE
+--> GET: cumple hasta 100 usuarios concurrentes
+POST |   1 usuarios |    5 peticiones |   10.7 req/s | mediana  0.071 s | p95  0.195 s | máx  0.195 s | errores   0 | CUMPLE
+POST |   5 usuarios |   25 peticiones |   16.2 req/s | mediana  0.289 s | p95  0.387 s | máx  0.424 s | errores   0 | CUMPLE
+POST |  10 usuarios |   50 peticiones |   16.2 req/s | mediana  0.580 s | p95  0.764 s | máx  0.799 s | errores   0 | CUMPLE
+POST |  25 usuarios |  125 peticiones |   17.7 req/s | mediana  1.365 s | p95  1.550 s | máx  1.607 s | errores   0 | CUMPLE
+POST |  50 usuarios |  250 peticiones |   18.3 req/s | mediana  2.638 s | p95  3.186 s | máx  3.287 s | errores   0 | CUMPLE
+POST | 100 usuarios |  500 peticiones |   18.9 req/s | mediana  5.206 s | p95  5.545 s | máx  5.617 s | errores   0 | CUMPLE
+--> POST: cumple hasta 100 usuarios concurrentes
+[RNF-03 carga] fin 2026-12-01 19:01:39

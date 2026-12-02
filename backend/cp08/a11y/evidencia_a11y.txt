@@ -1,0 +1,35 @@
+﻿
+### axe [Mapa] violaciones: 2
+- aria-command-name (serious) [wcag412] nodos=30 :: ARIA commands must have an accessible name
+     .leaflet-marker-icon.leaflet-interactive.leaflet-zoom-animated:nth-child(1) Element does not have text that is visible to screen readers
+     .leaflet-marker-icon.leaflet-interactive.leaflet-zoom-animated:nth-child(2) Element does not have text that is visible to screen readers
+- color-contrast (serious) [wcag143] nodos=1 :: Elements must meet minimum color contrast ratio thresholds
+     .footer-sources Element has insufficient color contrast of 2.55 (foreground color: #4a5568, background color: #0a0e1a, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1
+
+### axe [Cálculo manual (vacío)] violaciones: 2
+- color-contrast (serious) [wcag143] nodos=6 :: Elements must meet minimum color contrast ratio thresholds
+     .footer-sources Element has insufficient color contrast of 2.55 (foreground color: #4a5568, background color: #0a0e1a, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1
+     .param-row:nth-child(1) > .param-k Element has insufficient color contrast of 2.51 (foreground color: #4a5568, background color: #0d1117, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1
+- label (critical) [wcag412] nodos=1 :: Form elements must have labels
+     #file-input Element does not have an implicit (wrapped) <label>
+
+### Foco tras calcular con Enter: BODY
+### Siguientes 4 Tab: button#btn-download-calc -> button#btn-download-calc-png -> BODY -> a
+### Regiones aria-live / role=alert: 0
+### Opacidad de #file-input (0 = aro de foco invisible): 0
+
+### axe [Cálculo manual (con resultado)] violaciones: 2
+- color-contrast (serious) [wcag143] nodos=13 :: Elements must meet minimum color contrast ratio thresholds
+     .footer-sources Element has insufficient color contrast of 2.55 (foreground color: #4a5568, background color: #0a0e1a, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1
+     .file-row-size Element has insufficient color contrast of 2.35 (foreground color: #4a5568, background color: #111827, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1
+- label (critical) [wcag412] nodos=1 :: Form elements must have labels
+     #file-input Element does not have an implicit (wrapped) <label>
+
+### axe [estaciones] violaciones: 1
+- color-contrast (serious) [wcag143] nodos=7 :: Elements must meet minimum color contrast ratio thresholds
+     .footer-sources Element has insufficient color contrast of 2.55 (foreground color: #4a5568, background color: #0a0e1a, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1
+     #stations-table > thead > tr > th:nth-child(1) Element has insufficient color contrast of 2.35 (foreground color: #4a5568, background color: #111827, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1
+
+### axe [reportes] violaciones: 1
+- color-contrast (serious) [wcag143] nodos=1 :: Elements must meet minimum color contrast ratio thresholds
+     .footer-sources Element has insufficient color contrast of 2.55 (foreground color: #4a5568, background color: #0a0e1a, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1

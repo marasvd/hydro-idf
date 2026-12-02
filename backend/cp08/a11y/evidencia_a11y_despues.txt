@@ -1,0 +1,15 @@
+﻿
+### axe [Mapa] violaciones: 0
+
+### axe [Cálculo manual (vacío)] violaciones: 0
+
+### Foco tras calcular con Enter: BODY
+### Siguientes 4 Tab: button#btn-download-calc -> button#btn-download-calc-png -> BODY -> a
+### Regiones aria-live / role=alert: 2
+### Opacidad de #file-input (0 = aro de foco invisible): 0
+
+### axe [Cálculo manual (con resultado)] violaciones: 0
+
+### axe [estaciones] violaciones: 0
+
+### axe [reportes] violaciones: 0

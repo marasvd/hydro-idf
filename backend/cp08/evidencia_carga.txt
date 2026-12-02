@@ -1,0 +1,17 @@
+﻿[RNF-03 carga] servidor http://127.0.0.1:8000 | serie 30 a�os | criterio: 0 errores y p95 < 10 s
+[RNF-03 carga] inicio 2026-12-01 18:57:09
+GET  |   1 usuarios |   20 peticiones |   67.8 req/s | mediana  0.012 s | p95  0.036 s | m�x  0.036 s | errores   0 | CUMPLE
+GET  |   5 usuarios |  100 peticiones |  133.1 req/s | mediana  0.036 s | p95  0.049 s | m�x  0.052 s | errores   0 | CUMPLE
+GET  |  10 usuarios |  200 peticiones |  133.8 req/s | mediana  0.073 s | p95  0.100 s | m�x  0.113 s | errores   0 | CUMPLE
+GET  |  25 usuarios |  500 peticiones |  138.6 req/s | mediana  0.109 s | p95  0.618 s | m�x  1.664 s | errores   0 | CUMPLE
+GET  |  50 usuarios | 1000 peticiones |  156.7 req/s | mediana  0.111 s | p95  1.155 s | m�x  2.173 s | errores  16 | NO CUMPLE {'ConnectionRefusedError': 16}
+GET  | 100 usuarios | 2000 peticiones |  161.8 req/s | mediana  0.123 s | p95  2.049 s | m�x  2.268 s | errores 167 | NO CUMPLE {'ConnectionRefusedError': 167}
+--> GET: primer nivel que NO cumple = 50 usuarios
+POST |   1 usuarios |    5 peticiones |   10.2 req/s | mediana  0.067 s | p95  0.231 s | m�x  0.231 s | errores   0 | CUMPLE
+POST |   5 usuarios |   25 peticiones |   19.9 req/s | mediana  0.244 s | p95  0.298 s | m�x  0.319 s | errores   0 | CUMPLE
+POST |  10 usuarios |   50 peticiones |   19.2 req/s | mediana  0.490 s | p95  0.617 s | m�x  0.659 s | errores   0 | CUMPLE
+POST |  25 usuarios |  125 peticiones |   19.4 req/s | mediana  1.090 s | p95  2.010 s | m�x  2.520 s | errores   0 | CUMPLE
+POST |  50 usuarios |  250 peticiones |   24.4 req/s | mediana  1.588 s | p95  2.848 s | m�x  3.581 s | errores  58 | NO CUMPLE {'ConnectionRefusedError': 58}
+POST | 100 usuarios |  500 peticiones |   42.9 req/s | mediana  2.045 s | p95  2.940 s | m�x  3.525 s | errores 275 | NO CUMPLE {'ConnectionRefusedError': 275}
+--> POST: primer nivel que NO cumple = 50 usuarios
+[RNF-03 carga] fin 2026-12-01 18:58:07
