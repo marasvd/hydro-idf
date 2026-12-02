@@ -52,6 +52,30 @@ _CATALOGO_PATH = os.path.normpath(os.path.join(
 ))
 
 _catalogo_cache = None
+MUNICIPIOS_COSTA_PACIFICA = {
+    ('Valle Del Cauca', 'Buenaventura'),
+    ('Cauca', 'Guapi'), ('Cauca', 'Timbiquí'), ('Cauca', 'López'),
+    ('Nariño', 'Tumaco'), ('Nariño', 'Francisco Pizarro'), ('Nariño', 'Roberto Payán'),
+    ('Nariño', 'El Charco'), ('Nariño', 'Magüí'), ('Nariño', 'Mosquera'),
+    ('Nariño', 'Barbacoas'),
+}
+_municipios_cache = None
+
+
+def _cargar_municipios():
+    """Retorna {codigo_estacion_normalizado: municipio} del catálogo IDEAM (cacheado)."""
+    global _municipios_cache
+    if _municipios_cache is not None:
+        return _municipios_cache
+    if not os.path.exists(_CATALOGO_PATH):
+        _municipios_cache = {}
+        return _municipios_cache
+    df = pd.read_csv(_CATALOGO_PATH, dtype=str, low_memory=False)
+    df.columns = df.columns.str.strip().str.lower()
+    codigos = df['codigo'].str.strip().str.lstrip('0')
+    municipios = df['municipio'].fillna('').str.split('(').str[0].str.strip()
+    _municipios_cache = dict(zip(codigos, municipios))
+    return _municipios_cache
 
 
 def _cargar_catalogo():
@@ -107,6 +131,10 @@ def detectar_region(codigo_estacion):
             "con fuente oficial. El cálculo no está disponible aún para esta zona."
         )
 
+
+    if region == 'R1' and (departamento, _cargar_municipios().get(codigo, '')) in MUNICIPIOS_COSTA_PACIFICA:
+        return 'R3'
+    
     return region
 
 
